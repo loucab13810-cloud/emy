@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee6">
+  <title>Emy</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 22px; background: #f3eee6; color: #39352f;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: min(100%, 470px); padding: 34px 27px 30px;
+      background: #fffefa; border: 1px solid #e8e1d7; border-radius: 17px;
+      box-shadow: 0 10px 35px rgba(55, 45, 33, .045);
+    }
+    .top { color: #9a8d7c; font-size: 12px; margin-bottom: 35px; }
+    h1 { font-size: 29px; font-weight: 500; letter-spacing: -.8px; margin: 0 0 10px; }
+    .sub { margin: 0 0 27px; color: #81786d; font-size: 15px; line-height: 1.5; }
+    button {
+      background: #e9e1d5; border: 0; border-radius: 8px; color: #4a433a;
+      padding: 12px 18px; font-size: 14px; cursor: pointer;
+    }
+    button:hover { background: #dfd5c7; }
+    #message {
+      display: none; margin-top: 28px; padding-top: 23px;
+      border-top: 1px solid #eee8df; font-size: 15px; line-height: 1.75;
+      white-space: normal;
+    }
+    #message p { margin: 0 0 16px; }
+    .end { margin-top: 22px !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      #message.open { animation: show .35s ease-out; }
+      @keyframes show { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">un petit message</div>
+    <h1>Emy, j'avais envie de te dire un truc…</h1>
+    <p class="sub">Prends juste une minute pour le lire.</p>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="message">Ouvrir</button>
+    <section id="message" aria-live="polite">
+      <p>Emy,</p>
+      <p>Je voulais juste m'excuser pour ce que je t'ai dit. Je pensais pas que ça te blesserait autant, mais je comprends que tu l'aies mal pris.</p>
+      <p>J'aurais pas dû te comparer à une autre personne, encore moins faire un classement entre mes amitiés. C'était vraiment pas nécessaire.</p>
+      <p>Je veux juste que tu saches que je t'apprécie énormément et que je tiens à notre amitié. Je voulais pas te faire penser le contraire.</p>
+      <p class="end">Bref, je suis désolé, vraiment.</p>
+    </section>
+  </main>
+  <audio id="music" src="musique.mp3" loop preload="auto"></audio>
+  <script>
+    const music = document.getElementById('music');
+    const button = document.getElementById('toggle');
+    const message = document.getElementById('message');
+    button.addEventListener('click', () => {
+      const open = message.style.display !== 'block';
+      message.style.display = open ? 'block' : 'none';
+      message.classList.toggle('open', open);
+      button.textContent = open ? 'Refermer' : 'Ouvrir';
+      button.setAttribute('aria-expanded', String(open));
+      if (open) { music.play().catch(() => {}); } else { music.pause(); }
+    });
+  </script>
+</body>
+</html>
